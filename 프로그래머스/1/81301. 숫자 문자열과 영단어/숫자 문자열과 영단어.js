@@ -1,20 +1,7 @@
 function solution(s) {
-    const num_obj = {
-        'zero': '0',
-        'one': '1',
-        'two': '2',
-        'three': '3',
-        'four': '4',
-        'five': '5',
-        'six': '6',
-        'seven': '7',
-        'eight': '8',
-        'nine': '9'
-    }
+    const dict = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
     
-    for (let i in num_obj) {
-        s = s.replaceAll(i, num_obj[i])
-    }
+    dict.forEach((str, i) => s = s.replaceAll(str, i));
     
-    return parseInt(s, 10);
+    return Number(s);
 }
