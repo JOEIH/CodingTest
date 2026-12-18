@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 101 MB, 시간: 149.41 ms, 언어: JavaScript
+메모리: 101 MB, 시간: 113.86 ms, 언어: JavaScript
 
 ### 구분
 
@@ -16,6 +16,6 @@
 
 ### 제출 일자
 
-2026년 12월 18일 22:52:59
+2026년 12월 18일 22:53:53
 
 > 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges

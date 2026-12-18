@@ -1,5 +1,4 @@
 function solution(id_list, report, k) {
-    const reportedCount = [];
     const idMap = new Map(id_list.map(name => [name, {rp: new Set(), rpCnt: 0}]));
     
     for (const reported of report) {
