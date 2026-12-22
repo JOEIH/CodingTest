@@ -1,11 +1,11 @@
 function solution(array, commands) {
-    let answer = []
-    for(let i = 0; i < commands.length; i++) {
-        let num = []
-        let arr = commands[i];
-        num = array.slice(arr[0] - 1, arr[1]).sort((a,b) => a - b);
-        answer.push(num[arr[2]-1])
-        
+    var answer = [];
+    
+    for (const command of commands) {
+        const slicedArr = array.slice(command[0] - 1, command[1]).sort((a, b) => a - b);
+        const k = slicedArr[command[2] - 1];
+        answer.push(k);
     }
-    return answer
+    
+    return answer;
 }
