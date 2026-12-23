@@ -1,24 +1,21 @@
 function solution(priorities, location) {
-    let queue = priorities.map((priority, index) => ({
-        priority: priority,
-        index: index
-    }))
+    const withOrder = [...priorities].map((v, i) => [v, i]);
+    let copy = withOrder;
     
     let order = 0;
-
-    while(queue.length > 0) {
-        let current = queue.shift();
+    while (copy.length > 0) {
+        const cur = copy[0];
+        const max = Math.max(...copy.map(([v, i]) => v));
+        let sliced = [...copy].slice(1);
         
-        let hasHigherPriority = queue.some(process => process.priority > current.priority)
-        
-        if (hasHigherPriority) {
-            queue.push(current);
+        if (cur[0] < max) {
+            copy = [...sliced, cur];
         } else {
-            order++;
-            
-            if (current.index === location) {
-                return order;
-            }
+            order += 1;
+            if (cur[1] === location) break;
+            copy = sliced;
         }
     }
+    
+    return order;
 }
