@@ -30,7 +30,7 @@ function solution(friends, gifts) {
             const gave = nameRecord[0][p] ?? 0;
             const got = pRecord[0][name] ?? 0;
             
-            if (Object.hasOwn(nameRecord[0], p) === undefined || gave === got) {
+            if (gave === got) {
                 if (level.get(name) === level.get(p)) continue;
                 const win = level.get(name) > level.get(p) ? name : p;
                 received.set(win, (received.get(win) || 0) + 1);
@@ -38,9 +38,9 @@ function solution(friends, gifts) {
             }
             
             if (gave > got) {
-                received.set(name, (received.get(name) || 0) + 1);
+                received.set(name, received.get(name) + 1);
             } else {
-                received.set(p, (received.get(p) || 0) + 1);
+                received.set(p, received.get(p) + 1);
             }
         }
     } 
