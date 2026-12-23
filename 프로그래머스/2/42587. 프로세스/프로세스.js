@@ -1,21 +1,16 @@
 function solution(priorities, location) {
-    const withOrder = [...priorities].map((v, i) => [v, i]);
-    let copy = withOrder;
-    
+    const queue = priorities.map((v, i) => [v, i]);
     let order = 0;
-    while (copy.length > 0) {
-        const cur = copy[0];
-        const max = Math.max(...copy.map(([v, i]) => v));
-        let sliced = [...copy].slice(1);
+    
+    while (queue.length) {
+        const [p, i] = queue.shift(); // 앞에서 꺼냄
+        const max = Math.max(...queue.map(v => v[0]))
         
-        if (cur[0] < max) {
-            copy = [...sliced, cur];
+        if (p < max) {
+            queue.push([p, i]);
         } else {
             order += 1;
-            if (cur[1] === location) break;
-            copy = sliced;
+            if (i === location) return order;
         }
     }
-    
-    return order;
 }
